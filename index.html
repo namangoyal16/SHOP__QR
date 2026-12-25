@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Shop QR Counter</title>
+<meta name="theme-color" content="#f6f4f1">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon.svg">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="bar"><h1>Shop QR Counter</h1><button id="adminBtn" type="button"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg> Admin</button></div>
+  <img src="images/shop.svg" alt="">
+</header>
+<main>
+<section id="accounts">
+  <h2>Choose an account</h2>
+  <p class="err" id="storageWarn" hidden>Accounts may not be saved here. Open the app from its https:// GitHub link, not as a file or in a private tab.</p>
+  <div id="empty" class="card center">
+    <img src="images/empty.svg" alt="" width="180">
+    <p>No accounts yet. Tap <b>Admin</b> to add your first UPI ID.</p>
+  </div>
+  <div class="accts" id="accts"></div>
+</section>
+
+<section id="pay" hidden>
+  <button type="button" class="back">&#8592; Back to accounts</button>
+  <div class="card chosen" id="chosen"></div>
+  <div class="card">
+    <label for="amt">Amount to collect</label>
+    <div class="amount"><span>&#8377;</span><input id="amt" inputmode="none" autocomplete="off" placeholder="0"></div>
+  </div>
+  <div class="pad" id="pad"></div>
+  <p class="err" id="payErr" role="alert"></p>
+  <button class="go" id="make" type="button">Show QR</button>
+</section>
+
+<section id="qrView" hidden>
+  <div class="ticket" id="ticket">
+    <div id="qIcon"></div>
+    <div id="qName"></div>
+    <div class="sum" id="qSum"></div>
+    <div id="qr"></div>
+    <strong>Scan with any UPI app</strong>
+    <small>Pay from your bank account. No credit cards.</small>
+  </div>
+  <p class="note">Check that the money has reached your bank or UPI app before handing over goods.</p>
+  <button class="go" id="next" type="button">New payment</button>
+</section>
+
+<section id="login" hidden>
+  <form id="loginForm" class="card" novalidate>
+    <h2>Admin login</h2>
+    <label>Admin ID<input id="uid" autocomplete="username" autocapitalize="none"></label>
+    <label>Password<input id="pwd" type="password" autocomplete="current-password"></label>
+    <p class="err" id="loginErr" role="alert"></p>
+    <button class="go">Continue</button>
+  </form>
+  <button type="button" class="back">Back</button>
+</section>
+
+<section id="admin" hidden>
+  <div class="card"><h2>Your accounts</h2><p class="note">Use &#8593; and &#8595; to change the order.</p><div id="list"></div></div>
+  <form id="addForm" class="card" novalidate>
+    <h2 id="formTitle">Add account</h2>
+    <p class="note">No credit card payments: use a personal UPI ID linked to a bank account. For a business UPI ID, turn off credit card acceptance in your payment provider's app.</p>
+    <label>Label<input id="label" placeholder="Shop current account" maxlength="40"></label>
+    <label>Name on the account<input id="payee" placeholder="Name registered on the UPI ID" maxlength="60"></label>
+    <fieldset class="modes"><legend>Receive money by</legend>
+      <label class="mode"><input type="radio" name="mode" value="upi" checked><span>UPI ID</span></label>
+      <label class="mode"><input type="radio" name="mode" value="bank"><span>Bank account</span></label>
+    </fieldset>
+    <label id="upiBox">UPI ID<input id="vpa" placeholder="name@bank" autocapitalize="none" spellcheck="false"></label>
+    <div id="bankBox" hidden>
+      <label>Account number<input id="acctNo" inputmode="numeric" autocomplete="off" placeholder="9 to 18 digits"></label>
+      <label>IFSC code<input id="ifsc" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="HDFC0001234" maxlength="11"></label>
+      <p class="note">Not every UPI app accepts account and IFSC payments. Test with ₹1 before using it.</p>
+    </div>
+    <fieldset><legend>Icon</legend><div id="icons"></div></fieldset>
+    <p class="err" id="addErr" role="alert"></p>
+    <button class="go" id="saveBtn">Save account</button>
+    <button type="button" id="cancelEdit" hidden>Cancel editing</button>
+  </form>
+  <div class="card backup">
+    <h2>Backup</h2>
+    <button type="button" id="export">Save backup file</button>
+    <label>Restore from a backup (replaces the accounts above)<input id="import" type="file" accept=".json,application/json"></label>
+    <p class="note" id="backupMsg" role="status"></p>
+  </div>
+  <button type="button" class="back go">Done</button>
+  <p class="note">Accounts are saved only on this device.</p>
+</section>
+</main>
+<script src="qrcode.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
